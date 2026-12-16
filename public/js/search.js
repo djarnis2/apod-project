@@ -82,7 +82,8 @@ function displayCards(items) {
                 const [y, m, d] = data.date.split('-');
                 console.log(y + m + d);
                 const shortYear = y.slice(2);
-                a.href = `https://apod.nasa.gov/apod/ap${shortYear}${m}${d}.html`;
+                a.href = `https://science.nasa.gov/wp-json/wp/v2/apod-basic/${shortYear}${m}${d}`
+                //a.href = `https://apod.nasa.gov/apod/ap${shortYear}${m}${d}.html`;
             }
             a.target = '_blank';
             a.textContent = '🎥';

@@ -188,7 +188,8 @@ function updateContent(data) {
 
 
 
-    descriptionElement.innerHTML = data.explanation;
+    
+    descriptionElement.textContent = stripHtml(data.explanation);
 }
 
 function updateButtons() {
@@ -268,4 +269,17 @@ export function fetchAndDisplay(selectedDate = null) {
         .catch(error => console.error('Error loading the APOD data:', error));
 
 }
+
+export function stripHtml(html) {
+    if (!html) return "";
+    return html
+        .replace(/<br\s*\/?>/gi, '\n') // Bevar linjeskift
+        .replace(/<[^>]*>/g, '')       // Fjern alle andre HTML-tags
+        .replace(/&nbsp;/g, ' ')       // Erstat HTML-mellemrum
+        .replace(/&amp;/g, '&')
+        .replace(/&quot;/g, '"')
+        .replace(/&#039;/g, "'")
+        .trim();
+}
+
 
