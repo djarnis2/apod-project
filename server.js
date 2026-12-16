@@ -84,7 +84,8 @@ app.get('/todays-apod', async (req, res) => {
     res.set('Connection', 'close');
 
     const apiKey = process.env.API_KEY;
-    const filepath = `https://api.nasa.gov/planetary/apod?api_key=${apiKey}`;
+    //const filepath = `https://api.nasa.gov/planetary/apod?api_key=${apiKey}`;
+    const filepath = "https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1";
 
     try {
         const respons = await fetch(filepath);
@@ -92,8 +93,8 @@ app.get('/todays-apod', async (req, res) => {
             throw new Error(`API-call failed: ${respons.status}`)
         }
 
-        const data = await respons.json();
-        
+        const rawData = await respons.json();
+        const data = Array.isArray(rawData) ? rawData[0] : rawData;        
 
         // Save data
         // First make paths
@@ -186,6 +187,14 @@ app.post('/import', async (req, res) => {
         return res.status(400).json({ error: 'illegal date-format' });
     };
 
+    const startdate_new_format = startdate.slice(2).replace(/-/g, '');
+
+    console.log(startdate_new_format);
+
+    const enddate_new_format = enddate.slice(2).replace(/-/g, '');
+
+    console.log(startdate_new_format);
+
     const start = new Date(startdate), end = new Date(enddate);
     // Validate number of days
     const diffDays = Math.round((end - start) / (1000 * 60 * 60 * 24));
@@ -197,7 +206,9 @@ app.post('/import', async (req, res) => {
     res.set('Connection', 'close');
 
     const apiKey = process.env.API_KEY;
-    const url_path = `https://api.nasa.gov/planetary/apod?api_key=${apiKey}&start_date=${encodeURIComponent(startdate)}&end_date=${encodeURIComponent(enddate)}`;
+    //const url_path = `https://api.nasa.gov/planetary/apod?api_key=${apiKey}&start_date=${encodeURIComponent(startdate)}&end_date=${encodeURIComponent(enddate)}`;
+
+    const url_path = `https://science.nasa.gov/wp-json/wp/v2/apod-basic?date_from=${encodeURIComponent(startdate_new_format)}&date_to=${encodeURIComponent(enddate_new_format)}&per_page=25`;
 
     // Make paths
     const jsonDir = path.join(__dirname, 'public', 'archive', 'json');

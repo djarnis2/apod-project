@@ -188,7 +188,7 @@ function updateContent(data) {
 
 
 
-    descriptionElement.textContent = data.explanation;
+    descriptionElement.innerHTML = data.explanation;
 }
 
 function updateButtons() {
